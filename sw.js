@@ -1,8 +1,7 @@
-const CACHE = 'tennis-score-pwa-v1';
+const CACHE = 'tennis-score-pwa-v2';
 const ASSETS = [
   './', './index.html', './styles.css', './scoring.js', './app.js',
-  './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png',
-  './icons/apple-touch-icon.png'
+  './manifest.webmanifest', './icon.svg'
 ];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
