@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>网球比分记录</title>
+<meta name="description" content="天天有网球让分制度网球记分：单打/双打、无占先、抢七、迟到判罚，可安装到手机主屏幕，离线可用。">
+<meta name="theme-color" content="#14532d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="网球比分">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>🎾 网球比分记录</h1>
+  <button id="installBtn" class="ghost" hidden>安装到主屏幕</button>
+</header>
+
+<main>
+  <!-- 设置 -->
+  <section id="setupView">
+    <div class="card">
+      <div class="seg" id="modeSeg">
+        <button data-mode="doubles" class="on">双打</button>
+        <button data-mode="singles">单打</button>
+      </div>
+      <div class="seg" id="drawSeg"></div>
+      <p class="hint" id="formatHint"></p>
+    </div>
+
+    <div class="card" id="sideA"></div>
+    <div class="card" id="sideB"></div>
+
+    <div class="card">
+      <label class="row"><span>先发球方</span>
+        <span class="seg small" id="firstServerSeg">
+          <button data-v="0" class="on">甲方</button><button data-v="1">乙方</button>
+        </span>
+      </label>
+      <p class="hint" id="handicapPreview"></p>
+    </div>
+
+    <div class="card">
+      <h2>迟到判罚（可选）</h2>
+      <label class="row"><span>迟到方</span>
+        <span class="seg small" id="lateSideSeg">
+          <button data-v="-1" class="on">无</button><button data-v="0">甲方</button><button data-v="1">乙方</button>
+        </span>
+      </label>
+      <label class="row"><span>实际迟到（分钟）</span>
+        <input id="lateMinutes" type="number" inputmode="numeric" min="0" max="60" value="0">
+      </label>
+      <p class="hint" id="lateHint">迟到时间加5分钟热身：共10分钟输一局，共15分钟直接判负。</p>
+      <label class="row"><span>判罚</span>
+        <span class="seg small" id="latePenaltySeg">
+          <button data-v="none" class="on">不罚</button><button data-v="game">罚一局</button><button data-v="forfeit">直接判负</button>
+        </span>
+      </label>
+    </div>
+
+    <button id="startBtn" class="primary big">开始比赛</button>
+
+    <div class="card">
+      <h2>安装到手机</h2>
+      <p class="hint">安卓 Chrome：点右上角菜单 →「安装应用」或「添加到主屏幕」。<br>
+      苹果 Safari：点分享按钮 →「添加到主屏幕」。安装后可离线使用。</p>
+    </div>
+
+    <div class="card">
+      <h2>历史比赛</h2>
+      <div id="historyList"><p class="hint">暂无记录</p></div>
+      <button id="clearHistoryBtn" class="ghost danger">清空历史</button>
+    </div>
+  </section>
+
+  <!-- 记分 -->
+  <section id="matchView" hidden>
+    <div class="card status">
+      <div id="matchMeta" class="hint"></div>
+      <div id="timer" class="timer">00:00 / 30:00</div>
+      <div id="serveInfo" class="serve"></div>
+      <div id="stakes" class="stakes"></div>
+    </div>
+
+    <div id="scoreBoard"></div>
+    <p class="hint center">点选手区域记一分</p>
+
+    <div class="actions">
+      <button id="undoBtn">↩ 撤销上一分</button>
+      <button id="rematchBtn">再来一场</button>
+      <button id="abandonBtn" class="danger">放弃重开</button>
+    </div>
+
+    <details class="card">
+      <summary>改名</summary>
+      <label class="row"><span>甲方</span><input id="renameA" type="text"></label>
+      <label class="row"><span>乙方</span><input id="renameB" type="text"></label>
+      <button id="renameBtn" class="primary">保存名字</button>
+    </details>
+
+    <div class="card" id="finishCard" hidden>
+      <h2 id="finishTitle"></h2>
+      <p id="finishDetail" class="hint"></p>
+      <button id="finishBtn" class="primary big">完成并保存</button>
+    </div>
+  </section>
+</main>
+
+<footer class="hint center">天天有网球让分制度 · 无占先 · 数据保存在本机</footer>
+
+<script src="scoring.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
